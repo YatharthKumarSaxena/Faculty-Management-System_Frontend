@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - ZHCET Faculty Database</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">📚 ZHCET Faculty Database</div>
+            <div class="nav-buttons">
+                <a href="index.html" class="btn btn-secondary">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="login-container">
+        <div class="login-box">
+            <h1>Login</h1>
+            <p class="subtitle">ZHCET Faculty Database</p>
+
+            <form id="loginForm" class="form">
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        class="form-input" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div style="display: flex; align-items: center; gap: 0;">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="Enter password"
+                            required
+                            style="flex: 1; padding-right: 45px;"
+                        >
+                        <button type="button" id="togglePassword" class="password-toggle">👁️</button>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <!-- Form Actions -->
+                <button type="submit" id="loginBtn" class="btn btn-primary btn-block">
+                    <span id="loginBtnText">Login</span>
+                    <span id="loginBtnLoader" class="mini-spinner" style="display: none;"></span>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner"><div class="spinner"></div></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <!-- Scripts -->
+    <script src="configs/enums.config.js"></script>
+    <script src="configs/field-lengths.config.js"></script>
+    <script src="configs/regex.config.js"></script>
+    <script src="configs/validation.config.js"></script>
+    <script src="logger.js"></script>
+    <script src="validator.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="ui-helper.js"></script>
+    <script src="night-mode.js"></script>
+    <script src="pages/login.js"></script>
+</body>
+</html>

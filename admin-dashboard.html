@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Faculty Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">📚 Admin Dashboard</div>
+            <div class="nav-buttons" id="navButtons">
+                <a href="index.html" class="btn btn-secondary">Home</a>
+                <button id="logoutBtn" class="btn btn-danger">Logout</button>
+            </div>
+            <div class="nav-user" id="navUser" style="display: none;">
+                <span id="userRole"></span>
+                <span id="userName"></span>
+                <a href="index.html" class="btn btn-secondary">Home</a>
+                <button id="navLogoutBtn" class="btn btn-danger">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="admin-container">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <nav>
+                <button class="nav-item active" data-tab="faculties">📋 All Faculties</button>
+                <button class="nav-item" data-tab="create">➕ Add Faculty</button>
+                <button class="nav-item" data-tab="search">🔍 Search Faculty</button>
+            </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <section class="admin-content">
+            <!-- All Faculties Tab -->
+            <div id="facultiesTab" class="tab-content active">
+                <h2>All Faculties</h2>
+                
+                <div class="pagination-controls">
+                    <select id="limitSelect">
+                        <option value="5">5 per page</option>
+                        <option value="10" selected>10 per page</option>
+                        <option value="20">20 per page</option>
+                    </select>
+                    <span id="pageInfo"></span>
+                    <button id="prevBtn" class="btn btn-secondary" disabled>← Previous</button>
+                    <button id="nextBtn" class="btn btn-secondary">Next →</button>
+                </div>
+
+                <div id="facultiesList" class="faculties-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Faculty ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Department</th>
+                                <th>Designation</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="facultiesTableBody">
+                            <!-- Faculty rows will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add Faculty Tab -->
+            <div id="createTab" class="tab-content">
+                <h2>Add New Faculty</h2>
+                <form id="createFacultyForm" class="form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="createName">Full Name *</label>
+                            <input type="text" id="createName" name="name" class="form-input" required>
+                            <span class="error-message" id="createNameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="createEmail">Email *</label>
+                            <input type="email" id="createEmail" name="email" class="form-input">
+                            <span class="error-message" id="createEmailError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="createPhone">Phone Number *</label>
+                            <input type="tel" id="createPhone" name="phoneNumber" class="form-input">
+                            <span class="error-message" id="createPhoneError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="createPassword">Password *</label>
+                            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                <input type="password" id="createPassword" name="password" class="form-input" required style="flex: 1;">
+                                <button type="button" class="btn btn-secondary" onclick="togglePasswordVisibility('createPassword')" style="padding: 0.75rem 0.5rem;">👁️</button>
+                            </div>
+                            <span class="error-message" id="createPasswordError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="createConfirmPassword">Confirm Password *</label>
+                            <div style="display: flex; gap: 0.5rem; align-items: center;">
+                                <input type="password" id="createConfirmPassword" name="confirmPassword" class="form-input" required style="flex: 1;">
+                                <button type="button" class="btn btn-secondary" onclick="togglePasswordVisibility('createConfirmPassword')" style="padding: 0.75rem 0.5rem;">👁️</button>
+                            </div>
+                            <span class="error-message" id="createConfirmPasswordError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="createDepartment">Department *</label>
+                            <select id="createDepartment" name="department" class="form-input" required>
+                                <option value="">Select Department</option>
+                            </select>
+                            <span class="error-message" id="createDepartmentError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="createDesignation">Designation *</label>
+                            <select id="createDesignation" name="designation" class="form-input" required>
+                                <option value="">Select Designation</option>
+                            </select>
+                            <span class="error-message" id="createDesignationError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="createSpecialization">Specialization</label>
+                        <input type="text" id="createSpecialization" name="specialization" class="form-input">
+                        <span class="error-message" id="createSpecializationError"></span>
+                    </div>
+
+                    <button type="submit" id="createBtn" class="btn btn-primary">Add Faculty</button>
+                </form>
+            </div>
+
+            <!-- Search Faculty Tab -->
+            <div id="searchTab" class="tab-content">
+                <h2>Search Faculty</h2>
+                <div class="search-container" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <label for="searchName" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Search by Name</label>
+                        <input type="text" id="searchName" class="form-input" placeholder="e.g., Muhammad">
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <label for="searchEmail" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Search by Email</label>
+                        <input type="email" id="searchEmail" class="form-input" placeholder="e.g., john@university.edu">
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <label for="searchDepartment" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Search by Department</label>
+                        <select id="searchDepartment" class="form-input">
+                            <option value="">All Departments</option>
+                        </select>
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <label for="searchFacultyId" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Search by Faculty ID</label>
+                        <input type="text" id="searchFacultyId" class="form-input" placeholder="e.g., 12345">
+                    </div>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <button id="searchBtn" class="btn btn-primary">Search</button>
+                    <button id="resetSearchBtn" class="btn btn-secondary">Reset</button>
+                </div>
+                <div id="searchResults" class="faculties-table" style="display: none;"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Faculty</h2>
+                <button class="close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editFacultyForm" class="form">
+                <input type="hidden" id="editFacultyId" name="facultyId">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editName">Full Name</label>
+                        <input type="text" id="editName" name="name" class="form-input">
+                        <span class="error-message" id="editNameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" name="email" class="form-input">
+                        <span class="error-message" id="editEmailError"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editPhone">Phone Number</label>
+                        <input type="tel" id="editPhone" name="phoneNumber" class="form-input">
+                        <span class="error-message" id="editPhoneError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDepartment">Department</label>
+                        <select id="editDepartment" name="department" class="form-input">
+                            <option value="">Select Department</option>
+                        </select>
+                        <span class="error-message" id="editDepartmentError"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editDesignation">Designation</label>
+                        <select id="editDesignation" name="designation" class="form-input">
+                            <option value="">Select Designation</option>
+                        </select>
+                        <span class="error-message" id="editDesignationError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSpecialization">Specialization</label>
+                        <input type="text" id="editSpecialization" name="specialization" class="form-input">
+                        <span class="error-message" id="editSpecializationError"></span>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" id="updateBtn" class="btn btn-primary">Update Faculty</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="passwordModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Update Password</h2>
+                <button class="close-btn" onclick="closePasswordModal()">&times;</button>
+            </div>
+            <form id="passwordForm" class="form">
+                <input type="hidden" id="passwordFacultyId" name="facultyId">
+                
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <input type="password" id="newPassword" name="newPassword" class="form-input" required style="flex: 1;">
+                        <button type="button" class="btn btn-secondary" onclick="togglePasswordVisibility('newPassword')" style="padding: 0.75rem 0.5rem;">👁️</button>
+                    </div>
+                    <span class="error-message" id="newPasswordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" required style="flex: 1;">
+                        <button type="button" class="btn btn-secondary" onclick="togglePasswordVisibility('confirmPassword')" style="padding: 0.75rem 0.5rem;">👁️</button>
+                    </div>
+                    <span class="error-message" id="confirmPasswordError"></span>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" id="updatePasswordBtn" class="btn btn-primary">Update Password</button>
+                    <button type="button" class="btn btn-secondary" onclick="closePasswordModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal" style="display: none;">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2>Confirm Delete</h2>
+            </div>
+            <p id="deleteMessage"></p>
+            <div class="modal-actions">
+                <button id="confirmDeleteBtn" class="btn btn-danger">Delete</button>
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner"><div class="spinner"></div></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <!-- Scripts -->
+    <script src="configs/enums.config.js"></script>
+    <script src="configs/field-lengths.config.js"></script>
+    <script src="configs/regex.config.js"></script>
+    <script src="configs/validation.config.js"></script>
+    <script src="logger.js"></script>
+    <script src="validator.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="ui-helper.js"></script>
+    <script src="night-mode.js"></script>
+    <script src="pages/admin-dashboard.js"></script>
+</body>
+</html>

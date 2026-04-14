@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZHCET Faculty Database</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">📚 ZHCET Faculty Database</div>
+            <div class="nav-buttons" id="navButtons">
+                <button id="navLoginBtn" class="btn btn-primary">Login</button>
+            </div>
+            <div class="nav-user" id="navUser" style="display: none;">
+                <span id="userRole"></span>
+                <span id="userName"></span>
+                <button id="navDashboardBtn" class="btn btn-info">Dashboard</button>
+                <button id="navLogoutBtn" class="btn btn-danger">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Search Section -->
+        <section class="search-section">
+            <h1>ZHCET Faculty Database</h1>
+            <div class="search-container">
+                <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 1rem;">
+                    <div style="flex: 1; min-width: 200px;">
+                        <label for="searchName" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Search by Name</label>
+                        <input type="text" id="searchName" class="form-input" placeholder="e.g., Mohammad Muzammil">
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <label for="searchEmail" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Search by Email</label>
+                        <input type="email" id="searchEmail" class="form-input" placeholder="e.g., john@university.edu">
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <label for="searchPhone" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Search by Phone</label>
+                        <input type="tel" id="searchPhone" class="form-input" placeholder="e.g., 9876543210">
+                    </div>
+                    <div style="flex: 1; min-width: 200px;">
+                        <label for="searchDepartment" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Search by Department</label>
+                        <select id="searchDepartment" class="form-input">
+                            <option value="">All Departments</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <button id="searchBtn" class="btn btn-primary">Search</button>
+                    <button id="resetBtn" class="btn btn-secondary">Reset</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pagination -->
+        <div class="pagination-controls" id="paginationControls">
+            <select id="limitSelect">
+                <option value="5">5 per page</option>
+                <option value="10" selected>10 per page</option>
+                <option value="20">20 per page</option>
+            </select>
+            <span id="pageInfo"></span>
+            <button id="prevBtn" class="btn btn-secondary" disabled>← Previous</button>
+            <button id="nextBtn" class="btn btn-secondary">Next →</button>
+        </div>
+
+        <!-- Faculty List -->
+        <section class="faculty-list-section">
+            <div id="facultyList" class="faculty-grid">
+                <!-- Faculties will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Loading & Error Messages -->
+        <div id="loadingSpinner"><div class="spinner"></div></div>
+        <div id="errorMessage" class="error-banner" style="display: none;"></div>
+    </main>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu" style="display: none;">
+        <button id="closeMobileMenu" class="close-btn">&times;</button>
+        <nav>
+            <a href="#" onclick="loadFaculties()">Home</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </div>
+
+    <!-- Scripts -->
+    <script src="configs/enums.config.js"></script>
+    <script src="configs/field-lengths.config.js"></script>
+    <script src="configs/regex.config.js"></script>
+    <script src="configs/validation.config.js"></script>
+    <script src="logger.js"></script>
+    <script src="validator.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="ui-helper.js"></script>
+    <script src="night-mode.js"></script>
+    <script src="pages/index.js"></script>
+</body>
+</html>

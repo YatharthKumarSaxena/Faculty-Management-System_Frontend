@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Dashboard - Faculty Management System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">📚 Faculty Dashboard</div>
+            <div class="nav-buttons" id="navButtons">
+                <a href="index.html" class="btn btn-secondary">Home</a>
+                <button type="button" id="logoutBtn" class="btn btn-danger">Logout</button>
+            </div>
+            <div class="nav-user" id="navUser" style="display: none;">
+                <span id="userRole"></span>
+                <span id="userName"></span>
+                <a href="index.html" class="btn btn-secondary">Home</a>
+                <button type="button" id="navLogoutBtn" class="btn btn-danger">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="faculty-container">
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <nav>
+                <button type="button" class="nav-item active" data-tab="profile">👤 My Profile</button>
+                <button type="button" class="nav-item" data-tab="update">✏️ Update Details</button>
+            </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <section class="admin-content">
+            <!-- My Profile Tab -->
+            <div id="profileTab" class="tab-content active">
+                <h2>My Profile</h2>
+                <div id="profileCard" class="profile-card">
+                    <div class="profile-field">
+                        <label>Faculty ID:</label>
+                        <span id="profileFacultyId"></span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Name:</label>
+                        <span id="profileName"></span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Email:</label>
+                        <span id="profileEmail"></span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Phone:</label>
+                        <span id="profilePhone"></span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Department:</label>
+                        <span id="profileDepartment"></span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Designation:</label>
+                        <span id="profileDesignation"></span>
+                    </div>
+                    <div class="profile-field">
+                        <label>Specialization:</label>
+                        <span id="profileSpecialization"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Update Details Tab -->
+            <div id="updateTab" class="tab-content">
+                <h2>Update My Details</h2>
+                <form id="updateDetailsForm" class="form">
+                    <div class="form-row">
+                        <div class="form-row">
+                        <div class="form-group">
+                            <label for="updateEmail">Email</label>
+                            <input type="email" id="updateEmail" name="email" class="form-input">
+                            <span class="error-message" id="updateEmailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="updatePhone">Phone Number</label>
+                            <input type="tel" id="updatePhone" name="phoneNumber" class="form-input">
+                            <span class="error-message" id="updatePhoneError"></span>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="updateDetailsBtn" class="btn btn-primary" style="padding: 0.6rem 1.2rem; font-size: 0.95rem;" title="Provide at least one detail (Email or Phone) to update">Update Details</button>
+                    <small style="display: block; margin-top: 0.5rem; color: #666; font-style: italic;">Provide at least one detail (Email or Phone) to update</small>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner"><div class="spinner"></div></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" style="display: none;"></div>
+
+    <!-- Scripts -->
+    <script src="configs/enums.config.js"></script>
+    <script src="configs/field-lengths.config.js"></script>
+    <script src="configs/regex.config.js"></script>
+    <script src="configs/validation.config.js"></script>
+    <script src="logger.js"></script>
+    <script src="validator.js"></script>
+    <script src="api.js"></script>
+    <script src="auth.js"></script>
+    <script src="ui-helper.js"></script>
+    <script src="night-mode.js"></script>
+    <script src="pages/faculty-dashboard.js"></script>
+</body>
+</html>
